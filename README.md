@@ -28,8 +28,6 @@ For developers connecting local language models to external tools. It provides e
 
 - `ask`: General question and answer calls.
 - `pauhu_search`: Knowledge search calls.
-- `pauhu_code`: Programming calls.
-- `pauhu_translate`: Translation calls.
 - `fetch`: Source retrieval calls.
 
 ## Example
