@@ -7,9 +7,24 @@ Tool calling for AI models: your model calls tools that run on your device, foll
 - AI assistants: read [AGENTS.md](AGENTS.md).
 - MCP clients: [server.json](server.json) (remote, header `Authorization: Bearer <key>`).
 
-Status: proposed. Licence: Apache-2.0.
+Status: v0.1.0. Licence: Apache-2.0.
 
 Copyright © 2026 Pauhu Ltd. Written and maintained by Pauhu Ltd.
+
+
+## Client
+
+`pauhu_tools.py` (Python 3.9+, standard library only) lists the tools, shows a tool's input schema, and checks your arguments against that schema before it sends anything.
+
+```sh
+export PAUHU_DEV_KEY=...            # free developer key
+python3 pauhu_tools.py list
+python3 pauhu_tools.py schema ask
+python3 pauhu_tools.py call ask '{"question":"What is the EU AI Act?"}'
+python3 tests/test_check_args.py    # offline tests, no key needed
+```
+
+Exit codes: 0 ok, 1 server or call error, 2 usage or missing key, 3 arguments do not match the schema (nothing was sent).
 
 ## Quickstart
 
